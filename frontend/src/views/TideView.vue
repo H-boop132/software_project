@@ -8,6 +8,7 @@ const tides = ref<TideOut[]>([])
 const loading = ref(true)
 const failed = ref(false)
 const selectedId = ref<number>()
+const leading = computed(() => tides.value[0])
 const updatedAt = ref('')
 const totals = computed(() => tides.value.reduce((sum, item) => ({ posts: sum.posts + item.ripple_count, echoes: sum.echoes + item.echo_count }), { posts: 0, echoes: 0 }))
 const selected = computed(() => tides.value.find(item => item.topic.id === selectedId.value) ?? tides.value[0])
@@ -39,10 +40,9 @@ onMounted(loadTides)
 <template>
   <div class="tide-page">
     <header class="page-heading">
-      <div class="edition"><span class="edition-dot"></span>MICRORIPPLE <span>发现 / 话题潮汐</span></div>
       <div class="heading-body">
-        <div><p class="eyebrow">FOLLOW THE CONVERSATION</p><h1>循着回声，<br><span>遇见同频的想法。</span></h1><p class="intro">看见话题的涨落，也找到你的位置。</p></div>
-        <div class="tide-art" aria-hidden="true"><svg viewBox="0 0 480 210" fill="none"><path class="flow flow-back" d="M-30 160C80 200 80 0 220 70S350 230 510 85"/><path class="flow flow-middle" d="M-30 185C80 225 80 25 220 95S350 255 510 110"/><path class="flow flow-front" d="M-30 210C80 250 80 50 220 120S350 280 510 135"/><circle cx="191" cy="85" r="7"/><circle cx="191" cy="85" r="18" class="flow-pulse"/></svg><span>让讨论，自然流动。</span></div>
+        <div><h1>话题潮汐榜</h1><p class="intro">发现此刻的热门讨论。</p></div>
+        <span class="heading-note">MICRORIPPLE / DISCOVER</span>
       </div>
     </header>
 
@@ -50,10 +50,15 @@ onMounted(loadTides)
     <p v-else-if="failed" class="page-state">话题热度加载失败。 <button type="button" @click="loadTides">重试</button></p>
     <p v-else-if="!selected" class="page-state">暂无话题</p>
     <template v-else>
+    <section v-if="leading" class="leading-topic" aria-label="当前热度第一的话题">
+      <div class="tide-art" aria-hidden="true"><svg viewBox="0 0 480 210" fill="none"><path class="flow flow-back" d="M-30 160C80 200 80 0 220 70S350 230 510 85"/><path class="flow flow-middle" d="M-30 185C80 225 80 25 220 95S350 255 510 110"/><path class="flow flow-front" d="M-30 210C80 250 80 50 220 120S350 280 510 135"/></svg></div>
+      <div class="leading-copy"><p class="leading-label"><span>01</span> 当前热度第一</p><router-link :to="{ name: 'topic', params: { id: leading.topic.id } }" class="leading-name">{{ leading.topic.name }}</router-link><p class="leading-description">{{ leading.topic.description }}</p></div>
+      <div class="leading-action"><p><strong>{{ number.format(leading.heat) }}</strong> 热度 <span>·</span> {{ leading.echo_count }} 条回声</p><router-link :to="{ name: 'topic', params: { id: leading.topic.id } }" class="leading-link">去看看大家在聊什么 <ArrowRight aria-hidden="true"/></router-link></div>
+    </section>
     <div class="observation-strip"><p><span class="live-dot"></span>话题观测中 <span>{{ updatedAt }} 更新</span></p><span><b>{{ number.format(totals.posts) }}</b> 条微澜 <i>/</i> <b>{{ number.format(totals.echoes) }}</b> 条回声</span><button type="button" @click="loadTides"><RefreshRight aria-hidden="true"/>刷新</button></div>
     <div class="tide-layout">
       <section aria-label="话题排名">
-        <div class="section-heading"><h2>话题潮汐榜 <sup>{{ String(tides.length).padStart(2, '0') }}</sup></h2><span>按热度排序 · 点击切换观测</span></div>
+        <div class="section-heading"><h2>全部话题 <sup>{{ String(tides.length).padStart(2, '0') }}</sup></h2><span>按热度排序 · 选择话题查看详情</span></div>
         <ol class="tide-list">
           <li v-for="(item, index) in tides" :key="item.topic.id" class="tide-row" :style="{ '--order': index }"
             :class="{ 'is-selected': selected.topic.id === item.topic.id }">
@@ -82,9 +87,8 @@ onMounted(loadTides)
 
       <aside class="observation-column" aria-label="所选话题互动概况">
       <section class="topic-detail">
-        <svg class="detail-water" viewBox="0 0 360 170" fill="none" aria-hidden="true"><path d="M-20 120Q70 20 180 95T380 75"/><path d="M-20 140Q70 40 180 115T380 95"/><path d="M-20 160Q70 60 180 135T380 115"/></svg>
         <header>
-          <p class="detail-label">话题聚焦 <span>{{ String(tides.findIndex(item => item.topic.id === selected.topic.id) + 1).padStart(2, '0') }} / {{ String(tides.length).padStart(2, '0') }}</span></p>
+          <p class="detail-label">话题详情 <span>排名 {{ String(tides.findIndex(item => item.topic.id === selected.topic.id) + 1).padStart(2, '0') }}</span></p>
           <h2 :key="selected.topic.id">{{ selected.topic.name }}</h2>
           <p class="detail-description">{{ selected.topic.description }}</p>
           <div class="detail-heat"><strong>{{ number.format(selected.heat) }}</strong><span>当前热度</span></div>
@@ -115,23 +119,23 @@ onMounted(loadTides)
 <style scoped>
 .tide-page { --ink: #203c50; --muted: #697f8a; --blue: #347ca5; color: var(--ink); padding: 4px 0 0; }
 .page-heading { position: relative; }
-.edition { display: flex; align-items: center; gap: 9px; font-size: 10px; font-weight: 650; letter-spacing: .16em; color: #638295; }
-.edition-dot { width: 6px; height: 6px; background: #5da8bb; border-radius: 50%; }
-.edition > span:last-child { margin-left: auto; font-size: 11px; font-weight: 400; letter-spacing: .02em; }
-.heading-body { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 12px; padding: 35px 0 28px; }
-.eyebrow { margin: 0 0 17px; font-size: 9px; font-weight: 550; letter-spacing: .2em; color: #7693a0; }
-h1 { font-size: clamp(28px,3.6vw,41px); font-weight: 550; letter-spacing: -.035em; line-height: 1.5; margin: 0; }
-h1 span { color: #447f99; }
-.intro { color: var(--muted); font-size: 13px; margin: 17px 0 0; }
-.tide-art { position: relative; min-width: 0; overflow: hidden; padding: 6px 0 18px; }
+
+
+
+.heading-body { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0 22px; }
+
+h1 { font-size: 25px; font-weight: 650; letter-spacing: -.025em; line-height: 1.4; margin: 0; }
+
+.intro { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+.tide-art { position: absolute; right: 10%; top: -20px; width: 380px; height: 200px; opacity: .17; pointer-events: none; z-index: -1; }
 .tide-art svg { width: 100%; overflow: visible; }
-.flow { stroke-linecap: round; stroke-width: 31px; transform-origin: center; animation: flowing 8s ease-in-out infinite alternate; }
+.flow { stroke-linecap: round; stroke-width: 20px; transform-origin: center; animation: flowing 8s ease-in-out infinite alternate; }
 .flow-back { stroke: #d8e8eb; }
 .flow-middle { stroke: #a8ced9; animation-delay: -2s; }
 .flow-front { stroke: #69a8bf; animation-delay: -4s; }
-.tide-art circle { fill: #244b66; stroke: #f3f6f3; stroke-width: 3; }
-.tide-art .flow-pulse { fill: none; stroke: #244b6660; stroke-width: 1; transform-origin: 191px 85px; animation: pulse 4s ease-out infinite; }
-.tide-art > span { display: block; text-align: right; margin: 7px 10px 0 0; font-size: 10px; letter-spacing: .1em; color: #7391a0; }
+
+
+
 @keyframes flowing { from { transform: translateY(-5px) rotate(-2deg); } to { transform: translateY(5px) rotate(2deg); } }
 @keyframes pulse { from { transform: scale(.7); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
 .observation-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding: 15px 0; border-block: 1px solid #dce6e8; font-size: 11px; color: var(--muted); }
@@ -142,36 +146,36 @@ h1 span { color: #447f99; }
 .observation-strip i { font-style: normal; margin: 0 10px; color: #c1ced2; }
 .observation-strip button { display: flex; align-items: center; gap: 5px; background: none; border: 0; font: inherit; color: #49748a; cursor: pointer; padding: 4px; }
 .observation-strip button svg { width: 14px; height: 14px; }
-.tide-layout { display: grid; grid-template-columns: minmax(270px,.8fr) minmax(0,1.2fr); align-items: start; gap: 32px; margin-top: 28px; }
-.tide-layout > section { order: 2; min-width: 0; }
-.observation-column { order: 1; display: grid; gap: 17px; min-width: 0; }
-.topic-detail { position: relative; isolation: isolate; overflow: hidden; border-radius: 22px; background: #203f56; color: #f0f7fa; padding: 25px 27px 27px; box-shadow: 0 18px 38px -28px #1c4157a0; }
-.detail-water { position: absolute; top: 10px; right: -90px; width: 330px; height: 170px; stroke: #8bc4d51c; stroke-width: 17px; pointer-events: none; z-index: -1; animation: flowing 10s ease-in-out infinite alternate; }
-.detail-label { display: flex; align-items: center; justify-content: space-between; color: #acccd9; font-size: 11px; margin: 0 0 26px; }
-.detail-label span { font: 10px/1.4 monospace; letter-spacing: .08em; color: #91b6c6; }
-.topic-detail h2 { font-size: 29px; font-weight: 550; line-height: 1.4; margin: 0; overflow-wrap: anywhere; animation: detail-in .3s ease-out; }
-.detail-description { color: #b0c8d4; font-size: 12px; margin: 7px 0 0; line-height: 1.7; }
-.detail-heat { display: flex; align-items: baseline; gap: 12px; margin: 20px 0 6px; }
-.detail-heat > strong { font: 350 67px/1.1 'Segoe UI',sans-serif; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
-.detail-heat > span { font-size: 10px; color: #a8c4d0; }
-.trend { display: inline-block; font-size: 10px; padding: 4px 9px; border-radius: 20px; background: #ffffff0f; color: #c2d7e0; }
-.trend[data-trend='↑'] { color: #a0e0c9; }
-.trend[data-trend='↓'] { color: #edd1b4; }
-.topic-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 23px 0; }
-.topic-totals div { background: #ffffff07; border: 1px solid #ffffff0c; border-radius: 12px; padding: 12px 15px; display: flex; flex-direction: column; gap: 6px; }
-.topic-totals dt { font-size: 10px; color: #a8c4d0; }
-.topic-totals dd { font: 400 23px/1.2 'Segoe UI',sans-serif; margin: 0; font-variant-numeric: tabular-nums; }
+.tide-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(240px,30%); align-items: start; gap: 28px; margin-top: 22px; }
+.tide-layout > section { min-width: 0; }
+.observation-column { display: grid; gap: 14px; min-width: 0; }
+.topic-detail { border: 1px solid #dce6e8; border-radius: 17px; background: #fafdfe; color: var(--ink); padding: 20px; }
+
+.detail-label { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 11px; margin: 0 0 18px; }
+.detail-label span { font-size: 10px; color: #7893a1; }
+.topic-detail h2 { font-size: 21px; font-weight: 600; line-height: 1.4; margin: 0; overflow-wrap: anywhere; animation: detail-in .3s ease-out; }
+.detail-description { color: var(--muted); font-size: 11px; margin: 7px 0 0; line-height: 1.7; }
+.detail-heat { display: flex; align-items: baseline; gap: 9px; margin: 15px 0 6px; }
+.detail-heat > strong { font: 450 34px/1.2 'Segoe UI',sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.detail-heat > span { font-size: 10px; color: var(--muted); }
+.trend { display: inline-block; font-size: 10px; padding: 4px 8px; border-radius: 20px; background: #eaf1f4; color: #507184; }
+.trend[data-trend='↑'] { color: #357662; }
+.trend[data-trend='↓'] { color: #927047; }
+.topic-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 17px 0; }
+.topic-totals div { background: #eef4f6; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; }
+.topic-totals dt { font-size: 10px; color: var(--muted); }
+.topic-totals dd { font: 450 20px/1.2 'Segoe UI',sans-serif; margin: 0; font-variant-numeric: tabular-nums; }
 .topic-detail h3 { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 500; margin: 0 0 16px; }
-.topic-detail h3 small { font-size: 9px; font-weight: 400; color: #a8c4d0; }
+.topic-detail h3 small { font-size: 9px; font-weight: 400; color: var(--muted); }
 .activity { margin-bottom: 14px; }
-.activity > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: #b1cbd6; font-size: 10px; }
-.activity strong { font-size: 12px; color: #eef7fa; font-variant-numeric: tabular-nums; }
-.activity-track { height: 5px; background: #ffffff0c; border-radius: 6px; overflow: hidden; }
+.activity > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: var(--muted); font-size: 10px; }
+.activity strong { font-size: 12px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.activity-track { height: 5px; background: #e5eef2; border-radius: 6px; overflow: hidden; }
 .activity-track i { display: block; height: 100%; background: #89c5d8; border-radius: 6px; transform-origin: left; transition: transform .5s ease; }
 .activity-track i.previous { background: #67899d; }
-.quiet-note { margin: 5px 0; font-size: 10px; color: #a8c4d0; line-height: 1.7; }
-.detail-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 17px; background: #e3f0f4; color: #23485f; border-radius: 30px; margin-top: 24px; text-decoration: none; font-size: 12px; font-weight: 600; transition: background .2s, transform .2s; }
-.detail-link:hover { background: #fff; transform: translateY(-2px); }
+.quiet-note { margin: 5px 0; font-size: 10px; color: var(--muted); line-height: 1.7; }
+.detail-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0 0; border-top: 1px solid #dce6e8; color: #34718e; margin-top: 19px; text-decoration: none; font-size: 12px; font-weight: 500; transition: color .2s; }
+.detail-link:hover { color: #1a4a64; }
 .detail-link svg { width: 16px; height: 16px; }
 .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; margin: 4px 0 15px; }
 .section-heading h2 { margin: 0 auto 0 0; font-size: 18px; font-weight: 550; }
@@ -181,16 +185,16 @@ h1 span { color: #447f99; }
 .tide-row { display: grid; grid-template-columns: minmax(0,1fr) 35px; border-radius: 15px; position: relative; border-bottom: 1px solid #dce6e860; transition: background .25s, transform .25s; animation: row-in .45s both; animation-delay: calc(var(--order) * 60ms); }
 .tide-row:hover { background: #eaf1f2; transform: translateX(3px); }
 .tide-row.is-selected { background: #e1edf1; border-bottom-color: transparent; }
-.topic-select { display: grid; grid-template-columns: 30px minmax(0,1fr) 57px; gap: 12px; align-items: center; padding: 18px 3px 18px 13px; min-height: 100px; border: 0; border-radius: 15px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.topic-select { display: grid; grid-template-columns: 30px minmax(0,1fr) 64px; gap: 12px; align-items: center; padding: 14px 3px 14px 13px; min-height: 88px; border: 0; border-radius: 15px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .rank { font: 400 15px/1 'Segoe UI',sans-serif; color: #92a8b1; font-variant-numeric: tabular-nums; }
 .is-selected .rank { color: #366e8c; }
 .topic-copy { display: grid; gap: 6px; min-width: 0; }
-.topic-copy strong { font-size: 16px; font-weight: 550; overflow-wrap: anywhere; }
+.topic-copy strong { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
 .hash { font-weight: 400; color: #7ca3b3; margin-right: 2px; }
 .topic-copy > span { font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
-.topic-copy small { font-size: 10px; color: #718997; }
+.topic-copy small { font-size: 11px; color: #718997; }
 .heat { display: grid; gap: 5px; text-align: right; font-variant-numeric: tabular-nums; }
-.heat strong { font: 500 21px/1.1 'Segoe UI',sans-serif; letter-spacing: -.04em; }
+.heat strong { font: 550 23px/1.1 'Segoe UI',sans-serif; letter-spacing: -.04em; }
 .heat-label { font-size: 9px; color: #6c8797; }
 .heat-track { height: 3px; background: #ccdee4; border-radius: 3px; margin-top: 2px; overflow: hidden; }
 .heat-track i { display: block; height: 100%; background: #69a5bc; transform: scaleX(var(--value)); transform-origin: left; animation: heat-in .6s ease-out; }
@@ -209,31 +213,22 @@ h1 span { color: #447f99; }
 .page-state button { font: inherit; cursor: pointer; }
 :is(button,a,summary):focus-visible { outline: 2px solid #5f9db8; outline-offset: 3px; }
 @keyframes detail-in { from { opacity: .4; transform: translateY(5px); } } @keyframes row-in { from { opacity: 0; translate: 8px 0; } to { opacity: 1; translate: 0; } } @keyframes heat-in { from { transform: scaleX(0); } }
-@media (max-width: 760px) { .tide-layout { grid-template-columns: minmax(230px,.85fr) minmax(0,1fr); gap: 20px; }
-.topic-detail { padding: 22px; }
-.topic-select { grid-template-columns: 21px minmax(0,1fr) 43px; gap: 8px; padding-left: 9px; }
-.topic-copy strong { font-size: 14px; }
-.topic-copy small { font-size: 9px; }
-.heat strong { font-size: 19px; } }
-@media (max-width: 620px) { .heading-body { grid-template-columns: 1fr; padding: 27px 0 18px; gap: 0; } h1 { font-size: 31px; }
-.eyebrow { font-size: 8px; }
-.intro { font-size: 12px; margin-top: 12px; }
-.tide-art { height: 95px; margin-top: 12px; padding: 0; }
-.tide-art svg { height: 125px; width: 100%; }
-.tide-art > span { display: none; }
-.edition { font-size: 9px; }
-.edition > span:last-child { font-size: 10px; }
-.observation-strip { gap: 9px 12px; }
-.observation-strip p { flex-basis: 100%; }
-.observation-strip button { margin-left: auto; }
-.tide-layout { grid-template-columns: minmax(0,1fr); gap: 25px; margin-top: 22px; }
-.tide-layout > section { order: 1; }
-.observation-column { order: 2; }
-.topic-select { grid-template-columns: 27px minmax(0,1fr) 55px; min-height: 99px; padding-left: 12px; gap: 10px; }
-.topic-copy strong { font-size: 16px; }
-.topic-copy small { font-size: 10px; }
-.topic-detail { padding: 25px; }
-.detail-heat > strong { font-size: 61px; }
-.page-colophon { font-size: 9px; } }
+
+.heading-note { color: #8a9fa8; font-size: 9px; letter-spacing: .1em; }
+.leading-topic { display: flex; align-items: center; justify-content: space-between; gap: 20px; position: relative; isolation: isolate; overflow: hidden; background: #203f56; color: #f0f7fa; border-radius: 20px; padding: 23px 30px; margin-bottom: 15px; }
+.leading-label { display: flex; align-items: center; gap: 9px; font-size: 11px; color: #b0d0de; margin: 0 0 10px; }
+.leading-label > span { font: 550 11px/1.2 'Segoe UI',sans-serif; border: 1px solid #a3cad04a; border-radius: 6px; padding: 4px 6px; }
+.leading-name { font-size: clamp(25px,3vw,32px); font-weight: 650; letter-spacing: -.03em; color: #f0f7fa; text-decoration: none; line-height: 1.4; overflow-wrap: anywhere; }
+.leading-name:hover { color: #b5e0ed; }
+.leading-description { margin: 6px 0 0; color: #adc8d4; font-size: 12px; line-height: 1.6; }
+.leading-action { flex-shrink: 0; text-align: right; }
+.leading-action > p { margin: 0 0 12px; font-size: 11px; color: #b4cfdb; }
+.leading-action strong { color: #e9f5f9; font-size: 18px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.leading-action p > span { margin: 0 7px; color: #7896a7; }
+.leading-link { display: inline-flex; align-items: center; gap: 24px; padding: 11px 17px; background: #e3f0f4; color: #23485f; border-radius: 30px; text-decoration: none; font-size: 12px; font-weight: 600; transition: background .2s, transform .2s; }
+.leading-link:hover { background: #fff; transform: translateY(-2px); }
+.leading-link svg { width: 16px; height: 16px; }
+@media (max-width: 760px) { .tide-layout { grid-template-columns: minmax(0,1fr) 230px; gap: 20px; } .topic-detail { padding: 17px; } .topic-select { grid-template-columns: 23px minmax(0,1fr) 55px; gap: 8px; padding-left: 9px; } .topic-copy strong { font-size: 16px; } }
+@media (max-width: 620px) { .heading-body { padding-bottom: 18px; } h1 { font-size: 24px; } .heading-note { display: none; } .leading-topic { padding: 20px; align-items: start; flex-direction: column; gap: 15px; border-radius: 17px; } .leading-name { font-size: 28px; } .leading-action { width: 100%; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; text-align: left; } .leading-action > p { margin: 0; font-size: 10px; } .leading-link { font-size: 11px; gap: 12px; padding: 10px 13px; } .leading-topic .tide-art { right: -130px; top: 0; width: 360px; height: 200px; } .observation-strip { gap: 9px 12px; } .observation-strip p { flex-basis: 100%; } .observation-strip button { margin-left: auto; } .tide-layout { grid-template-columns: minmax(0,1fr); gap: 24px; margin-top: 20px; } .topic-select { grid-template-columns: 27px minmax(0,1fr) 55px; min-height: 89px; padding-left: 12px; gap: 10px; } .topic-detail { padding: 22px; } .page-colophon { font-size: 9px; } }
 @media (prefers-reduced-motion: reduce) { .tide-page *, .tide-page *::before, .tide-page *::after { animation: none !important; transition: none !important; } }
 </style>
