@@ -121,7 +121,7 @@ onBeforeUnmount(() => { requestVersion++ })
 .support-heading p { margin: 8px 0 0; font-size: 13px; color: var(--wl-muted); }
 .support-page a { color: var(--wl-primary); font-size: 13px; text-underline-offset: 4px; }
 .support-controls { display: flex; gap: 12px 18px; align-items: center; flex-wrap: wrap; padding-block: 18px; }
-.support-tabs { display: flex; border: 1px solid var(--wl-border); border-radius: 8px; padding: 3px; background: #eaf0eb; gap: 3px; }
+.support-tabs { display: flex; border: 1px solid var(--wl-border); border-radius: 8px; padding: 3px; background: #eaf1f5; gap: 3px; }
 .support-tabs button, .support-pagination button { font: inherit; font-size: 13px; padding: 7px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--wl-muted); cursor: pointer; }
 .support-tabs button[aria-pressed=true] { color: var(--wl-primary); background: white; font-weight: 650; }
 .support-controls label { font-size: 13px; color: var(--wl-muted); display: flex; gap: 8px; align-items: center; }
@@ -152,4 +152,11 @@ onBeforeUnmount(() => { requestVersion++ })
 @media (max-width: 450px) {
   .support-item { padding: 14px; }
 }
+.support-heading { border-bottom: 1px solid var(--wl-border); padding: 8px 0 22px; }
+.support-heading h1 { font-size: 25px; font-weight: 650; }
+.support-tabs { border: 0; border-radius: 24px; padding: 4px; }
+.support-tabs button { border-radius: 20px; }
+.support-item { border-radius: 17px; padding: 23px; }
+.support-item dl { padding: 14px; border-radius: 12px; background: #f1f6f9; }
+.progress { padding: 10px 0; }
 </style>

@@ -185,6 +185,7 @@ onMounted(async () => {
 
 <template>
   <div v-if="draftKey" class="card compose-card">
+    <p class="compose-eyebrow">记录 / CREATE</p>
     <h2 class="page-title">发一朵微澜</h2>
     <p class="hint">≤200 字，说清此刻的想法即可。词不达意，也是涟漪的一部分。</p>
 
@@ -338,4 +339,12 @@ onMounted(async () => {
   font-size: 13px;
   color: #546e7a;
 }
+.compose-card { max-width: 740px; padding: 28px 32px; border-radius: 22px; }
+.compose-eyebrow { color: #7b97a8; font-size: 10px; letter-spacing: .12em; margin: 0 0 11px; }
+.compose-card .page-title { margin-bottom: 16px; }
+.hint { color: var(--wl-muted); line-height: 1.8; margin-bottom: 22px; }
+.field { padding-top: 18px; border-top: 1px solid #edf2f5; margin: 20px 0; }
+.field-label { color: var(--wl-ink); font-weight: 550; margin-bottom: 11px; }
+.actions { border-top: 1px solid var(--wl-border); padding-top: 21px; }
+@media (max-width: 600px) { .compose-card { padding: 22px 18px; } .compose-card :deep(.el-radio-group) { gap: 4px 0; flex-wrap: wrap; } }
 </style>

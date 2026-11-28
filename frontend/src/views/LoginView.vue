@@ -3,6 +3,7 @@ import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from '@/utils/toast'
 import { useUserStore } from '@/stores/user'
+import CoastalFlow from '@/components/CoastalFlow.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -64,9 +65,15 @@ async function submit() {
 
 <template>
   <div class="login-wrap">
+    <aside class="login-story">
+      <div class="story-brand"><span class="brand-logo" aria-hidden="true"></span> 微澜 <small>MICRORIPPLE</small></div>
+      <div class="story-copy"><p>每个想法，都有抵达的地方。</p><h2>从一个念头，<br>到一场共鸣。</h2><p>写下此刻的灵感，让别人的回声<br>成为故事的下一行。</p></div>
+      <CoastalFlow class="story-flow" />
+      <span class="story-footer">记录 · 回应 · 连接</span>
+    </aside>
     <div class="login-card">
       <div class="login-brand">
-        <span class="login-logo">🌊</span>
+        <span class="login-logo brand-logo" aria-hidden="true"></span>
         <h1>微澜</h1>
         <p>捕捉每一朵思想涟漪</p>
       </div>
@@ -158,4 +165,21 @@ async function submit() {
   width: 100%;
   margin-top: 8px;
 }
+.login-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(35px,7vw,90px); padding: 50px 40px; align-items: center; }
+.login-story { align-self: stretch; min-height: 550px; position: relative; isolation: isolate; overflow: hidden; background: var(--wl-navy); border-radius: 28px; padding: 32px; color: #eff7fb; display: flex; flex-direction: column; justify-content: space-between; }
+.story-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 18px; }
+.story-brand small { font-weight: 400; font-size: 8px; letter-spacing: .12em; color: #a9c7d6; }
+.story-copy { margin: 30px 0 90px; }
+.story-copy > p:first-child { color: #b3cedc; font-size: 11px; }
+.story-copy h2 { margin: 15px 0; font-size: clamp(29px,3.5vw,41px); font-weight: 550; letter-spacing: -.03em; line-height: 1.5; }
+.story-copy p { font-size: 13px; line-height: 1.9; color: #b7d1df; }
+.story-flow { position: absolute; width: 650px; height: 280px; bottom: 5px; left: -100px; opacity: .22; z-index: -1; }
+.story-footer { font-size: 10px; color: #a7c7d6; letter-spacing: .1em; }
+.login-card { max-width: 390px; background: transparent; border: 0; box-shadow: none; padding: 15px; }
+.login-brand { text-align: left; margin-bottom: 28px; }
+.login-logo { display: inline-block; width: 42px; height: 42px; }
+.login-brand h1 { margin: 13px 0 7px; font-size: 29px; color: var(--wl-ink); }
+.login-brand p { color: var(--wl-muted); }
+.submit-btn { margin-top: 12px; min-height: 43px; }
+@media (max-width: 700px) { .login-wrap { display: flex; padding: 32px 24px; } .login-story { display: none; } .login-card { padding: 22px; background: white; border: 1px solid var(--wl-border); border-radius: 22px; } }
 </style>

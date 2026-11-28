@@ -381,7 +381,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div>
+  <div class="profile-page">
     <!-- 个人信息 -->
     <div class="card profile-card">
       <template v-if="isLoggedIn && user">
@@ -899,7 +899,19 @@ onMounted(async () => {
 }
 .creator-search input { min-width: 0; }
 .creator-controls button, .creator-pagination button { cursor: pointer; white-space: nowrap; }
-.creator-controls button[aria-pressed='true'] { background: #e1efe6; color: var(--wl-primary); }
+.creator-controls button[aria-pressed='true'] { background: #dfedf3; color: var(--wl-primary); }
 .creator-pagination { justify-content: center; font-size: 13px; }
 .creator-pagination button:disabled { color: var(--wl-muted); cursor: default; }
+.profile-card { padding: 27px; background: #eaf2f7; border-color: #dce8ee; border-radius: 21px; margin-bottom: 22px; }
+.me-nickname { font-size: 25px; font-weight: 650; overflow-wrap: anywhere; }
+.me-info { min-width: 0; }
+.me-nickname-row { flex-wrap: wrap; }
+.me-avatar { width: 74px; height: 74px; background: var(--wl-navy); box-shadow: 0 0 0 5px #ffffffa0; }
+.me-meta { color: var(--wl-muted); line-height: 1.7; }
+.me-bio { margin: 9px 0; color: var(--wl-ink); line-height: 1.7; }
+.account-card > summary { color: #52778d; font-size: 14px; }
+.creator-controls { padding: 14px 17px; background: #edf4f7; border: 0; }
+.my-ripple { padding: 20px; }
+.avatar-placeholder { background: var(--wl-navy); }
+@media (max-width: 500px) { .profile-card { padding: 22px 18px; } .me { align-items: start; gap: 14px; } .me-avatar { width: 54px; height: 54px; } .me-nickname { font-size: 22px; } }
 </style>

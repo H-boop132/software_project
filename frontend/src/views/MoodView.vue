@@ -111,7 +111,7 @@ onMounted(loadMoods)
 </template>
 
 <style scoped>
-.mood-page { --rule: #d5e0d9; --accent: #236358; padding-top: 8px; }
+.mood-page { --rule: #dce6eb; --accent: #34718e; padding-top: 8px; }
 .page-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 14px 24px; padding: 10px 0 21px; border-bottom: 2px solid var(--wl-ink); }
 .page-heading h1 { margin: 0; font-size: clamp(29px, 4vw, 44px); line-height: 1.2; letter-spacing: -.035em; }
 .page-heading p { margin: 8px 0 0; color: var(--wl-muted); font-size: 14px; line-height: 1.6; }
@@ -130,7 +130,7 @@ onMounted(loadMoods)
 .distribution { display: flex; isolation: isolate; min-height: 67px; animation: band-in .54s cubic-bezier(.2,.75,.3,1) both; }
 @keyframes band-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .segment { position: relative; display: grid; place-items: center; flex: var(--size) 0 0; min-width: 0; padding: 0; border: 0; background: var(--tone); color: #fff; font: inherit; font-size: clamp(11px, 1.4vw, 14px); line-height: 1.1; font-weight: 650; white-space: nowrap; cursor: pointer; transition: filter .18s ease; }
-.segment + .segment { box-shadow: inset 1px 0 #f3f6f3; }
+.segment + .segment { box-shadow: inset 1px 0 #f3f7f8; }
 .segment span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .distribution:has(.segment:is(:hover, :focus-visible)) .segment:not(.is-current) { filter: saturate(.5); }
 .segment.is-current::after { content: ''; height: 3px; background: #fff; position: absolute; inset: auto max(2px, 8%) 6px; }
@@ -141,7 +141,7 @@ onMounted(loadMoods)
 .mood-list { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--rule); }
 .mood-row { border-top: 1px solid var(--rule); }
 .mood-item { width: 100%; min-height: 45px; border: 0; background: transparent; color: var(--wl-ink); cursor: pointer; font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; transition: background-color .18s ease; }
-.mood-item.is-current { background: #e8f0ea; box-shadow: inset 3px 0 var(--tone); }
+.mood-item.is-current { background: #e3eff4; box-shadow: inset 3px 0 var(--tone); }
 .mood-name, .detail-name { display: flex; align-items: center; text-align: left; gap: 8px; }
 .mood-name i, .detail-name i { display: block; flex: 0 0 9px; width: 9px; height: 9px; background: var(--tone); }
 .mood-detail { padding: 3px 0 5px clamp(16px, 2.4vw, 26px); border-left: 1px solid var(--rule); }
@@ -167,4 +167,24 @@ onMounted(loadMoods)
 @media (prefers-reduced-motion: reduce) {
   .mood-page :is(.distribution, .segment, .mood-item, .detail-name i, .detail-value, svg) { animation: none; transition: none; }
 }
+.page-heading { padding: 8px 0 22px; border-bottom: 1px solid var(--wl-border); }
+.page-heading h1 { font-size: 25px; font-weight: 650; }
+.page-heading p { font-size: 12px; }
+.sample { gap: 7px; border-radius: 20px; padding: 9px 13px; background: #e4eff5; font-size: 11px; }
+.sample strong { font-size: 21px; font-weight: 550; }
+.mood-chart { margin-top: 22px; border: 0; border-radius: 20px; padding: 23px; background: var(--wl-navy); color: #f1f7fa; }
+.mood-chart h2 { font-size: 17px; font-weight: 550; margin-bottom: 20px; }
+.scale { color: #b4cfdd; }
+.distribution { border-radius: 10px; overflow: hidden; min-height: 62px; }
+.mood-layout { grid-template-columns: minmax(0,1fr) minmax(240px,30%); gap: 25px; }
+.mood-list { border: 0; display: grid; gap: 3px; }
+.mood-row { border: 0; }
+.mood-item { min-height: 55px; border-radius: 12px; padding: 12px 16px; }
+.mood-item.is-current { box-shadow: inset 3px 0 var(--tone); }
+.mood-name { font-weight: 550; }
+.mood-name i, .detail-name i { border-radius: 50%; }
+.mood-detail { border: 1px solid var(--wl-border); border-radius: 17px; background: white; padding: 22px; }
+.detail-value strong { font-size: 40px; font-weight: 550; }
+.mood-detail a { font-size: 12px; text-decoration: none; }
+@media (max-width: 630px) { .mood-layout { grid-template-columns: minmax(0,1fr); } .mood-detail { grid-row: auto; padding: 20px; } .mood-chart { padding: 19px; } .page-heading { align-items: start; } }
 </style>

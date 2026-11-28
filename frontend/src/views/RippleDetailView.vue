@@ -523,7 +523,7 @@ watch([() => route.hash, detail], async ([hash, loaded]) => {
 .echo-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 24px 0 12px; }
 .echo-toolbar h3 { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 7px; font-size: 18px; margin: 0 auto 0 0; }
 .echo-toolbar h3 svg { width: 19px; height: 19px; color: var(--wl-primary); }
-.echo-toolbar small { font-size: 11px; font-weight: 500; color: #3f685b; background: #e8f0e9; border-radius: 6px; padding: 3px 6px; }
+.echo-toolbar small { font-size: 11px; font-weight: 500; color: #446c83; background: #e8f1f5; border-radius: 6px; padding: 3px 6px; }
 .echo-list { padding: 0; list-style: none; }
 .echo-composer { margin-top: 20px; }
 .reply-heading, .composer-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -531,7 +531,7 @@ watch([() => route.hash, detail], async ([hash, loaded]) => {
 .reply-preview { padding: 10px; border-left: 3px solid #9bc8d2; background: #f5fafb; color: #607d8b; overflow-wrap: anywhere; }
 .echo-composer small { color: #90a4ae; }
 .selected-echo { margin-top: 12px; }
-.selected-echo { border-inline-start: 3px solid #377f6a; background: #fbfdfb; }
+.selected-echo { border-inline-start: 3px solid #4a8ba7; background: #f8fcfe; }
 .selected-meta { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: baseline; }
 .selected-meta span { font-size: 12px; color: var(--wl-muted); }
 .selected-echo a { color: var(--wl-primary); font-weight: 650; text-underline-offset: 3px; }

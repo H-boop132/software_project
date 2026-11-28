@@ -5,7 +5,7 @@ import type { LocationQueryRaw } from 'vue-router'
 import { ArrowRight, ArrowLeft, Compass, EditPen, Search, CollectionTag } from '@element-plus/icons-vue'
 import RippleCard from '@/components/RippleCard.vue'
 import CommunityPulse from '@/components/CommunityPulse.vue'
-import heroImage from '@/assets/ripple-dawn.webp'
+import CoastalFlow from '@/components/CoastalFlow.vue'
 import { listRipples, listFollowingRipples, listSubscribedTopicRipples, getHotTides, getMoodSummary } from '@/api/ripples'
 import { getTopic, getSubscribedTopics, setTopicSubscription, type TopicDetail } from '@/api/topics'
 import type { CollectionOut, LikeOut, MoodOut, RippleOut, TideOut, TopicOut } from '@/api/types'
@@ -195,10 +195,10 @@ onBeforeUnmount(() => {
 <template>
   <div class="community">
     <section v-if="!detailedFilters" class="welcome">
-      <img :src="heroImage" alt="" fetchpriority="high" class="welcome-image" />
+      <CoastalFlow class="welcome-flow" />
       <div class="welcome-copy">
-        <p class="welcome-eyebrow">微澜社区</p>
-        <h1>让一个念头<br />泛起涟漪。</h1>
+        <p class="welcome-eyebrow">微澜社区 / MICRORIPPLE</p>
+        <h1>让想法，遇见回声。</h1>
         <p class="welcome-description">记录片刻灵感，听见他人的回声。</p>
         <div class="welcome-actions">
           <router-link v-if="userStore.user?.role !== 'admin'" to="/compose" class="welcome-primary"><EditPen aria-hidden="true" />写微澜</router-link>
@@ -329,19 +329,19 @@ onBeforeUnmount(() => {
 .feed-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; min-height: 35px; margin-bottom: 12px; }
 h2, h1 { margin: 0; }
 .feed-heading h2 { font-size: 20px; }
-.feed-switch { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--wl-border); border-radius: 9px; background: #eaf0eb; }
+.feed-switch { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--wl-border); border-radius: 9px; background: #eaf1f5; }
 button, input, select { font: inherit; }
 .feed-switch button, .chip, .reset-button { cursor: pointer; border: 0; background: transparent; border-radius: 7px; padding: 6px 10px; font-size: 13px; color: var(--wl-muted); }
-.feed-switch button[aria-pressed="true"], .chip[aria-pressed="true"] { background: #e1efe6; color: #194e43; font-weight: 600; }
+.feed-switch button[aria-pressed="true"], .chip[aria-pressed="true"] { background: #dfedf3; color: #2b627e; font-weight: 600; }
 .feed-switch button[aria-pressed="true"] { background: white; }
-.chip { background: #f3f6f3; }
-.chip:hover, .reset-button:hover { background: #e9f1eb; }
+.chip { background: #f3f7f8; }
+.chip:hover, .reset-button:hover { background: #eaf2f6; }
 .feed-controls { display: grid; gap: 12px; padding: 14px; }
 .feed-search { display: flex; align-items: center; gap: 9px; padding-left: 11px; border: 1px solid var(--wl-border); border-radius: 9px; color: var(--wl-muted); overflow: hidden; }
 .feed-search input { flex: 1; min-width: 0; border: 0; min-height: 38px; color: var(--wl-ink); }
 .feed-search:focus-within { outline: 2px solid #579080; outline-offset: 1px; }
 .feed-search input:focus { outline: none; }
-.feed-search button { border: 0; background: #e9f2eb; color: var(--wl-primary); padding: 10px 14px; cursor: pointer; }
+.feed-search button { border: 0; background: #eaf2f6; color: var(--wl-primary); padding: 10px 14px; cursor: pointer; }
 .topic-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .feed-notice { color: var(--wl-muted); padding: 30px 15px; text-align: center; }
 .feed-notice p { margin: 0 0 8px; }
@@ -349,10 +349,10 @@ button, input, select { font: inherit; }
 .feed-pagination { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 18px 0 0; font-size: 13px; }
 .feed-pagination button { display: inline-flex; align-items: center; gap: 3px; }
 .feed-pagination button:disabled { cursor: default; color: #798880; background: #f2f5f2; }
-.explore-heading { display: flex; align-items: center; gap: 15px; margin-bottom: 26px; padding: 23px; background: #e7f0e8; border: 1px solid #d7e5da; border-radius: 16px; }
+.explore-heading { display: flex; align-items: center; gap: 15px; margin-bottom: 26px; padding: 23px; background: #edf4f7; border: 1px solid #dce6eb; border-radius: 16px; }
 .explore-heading h1 { font-size: clamp(25px, 3.8vw, 36px); }
 .explore-heading p { margin: 4px 0 0; font-size: 14px; color: var(--wl-muted); }
-.explore-icon { display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 52px; border-radius: 13px; background: #d3e8d9; color: #236358; }
+.explore-icon { display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 52px; border-radius: 13px; background: #e0edf3; color: #34718e; }
 .explore-icon svg { width: 27px; height: 27px; }
 .topic-heading { flex-wrap: wrap; }
 .topic-actions { margin-left: auto; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
@@ -361,7 +361,7 @@ button, input, select { font: inherit; }
 .topic-open { align-self: end; padding: 7px; }
 .explore-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; }
 .explore-filters label { display: grid; gap: 5px; color: var(--wl-muted); font-size: 12px; }
-.explore-filters select { max-width: 100%; padding: 7px 9px; border: 1px solid var(--wl-border); border-radius: 7px; background: #f7faf7; color: var(--wl-ink); }
+.explore-filters select { max-width: 100%; padding: 7px 9px; border: 1px solid var(--wl-border); border-radius: 7px; background: #f7fafc; color: var(--wl-ink); }
 .explore-filters .image-filter { display: flex; align-items: center; gap: 4px; min-height: 32px; cursor: pointer; }
 .image-filter input { accent-color: var(--wl-primary); }
 @media (max-width: 850px) {
@@ -375,4 +375,30 @@ button, input, select { font: inherit; }
   .welcome-image { object-position: 56% center; }
   .welcome::before { background: linear-gradient(90deg, #082725d9, #08272547); }
 }
+.welcome { background: var(--wl-navy); margin-bottom: 25px; border-radius: 20px; }
+.welcome::before { display: none; }
+.welcome-flow { position: absolute; right: 1%; top: -20px; width: 48%; height: 240px; opacity: .2; z-index: -1; }
+.welcome-copy { position: relative; padding: 28px 32px; }
+.welcome-eyebrow { font-size: 10px; color: #aecbd8; letter-spacing: .12em; margin-bottom: 11px; }
+.welcome h1 { font-family: inherit; font-weight: 600; font-size: clamp(26px,3.3vw,35px); line-height: 1.4; letter-spacing: -.025em; }
+.welcome-description { font-size: 13px; color: #bdd5df; margin: 8px 0 18px; }
+.welcome-actions a { padding: 9px 15px; border-radius: 30px; font-size: 12px; }
+.welcome-primary { color: #23485f; background: #e3f0f4; }
+.welcome-secondary { border-color: #ffffff30; background: transparent; color: #d5e6ed; }
+.welcome-secondary:hover { background: #ffffff10; }
+.feed-heading h2 { font-size: 21px; font-weight: 600; }
+.feed-switch { border: 0; background: #e7eff3; padding: 4px; border-radius: 30px; }
+.feed-switch button { border-radius: 24px; padding-inline: 12px; }
+.feed-controls { border: 0; background: transparent; padding: 0 0 3px; }
+.feed-search { border-radius: 30px; background: white; border-color: var(--wl-border); }
+.feed-search input { background: transparent; }
+.feed-search button { background: #e3eff4; padding-inline: 19px; }
+.chip { border-radius: 20px; padding: 6px 11px; font-size: 12px; }
+.chip[aria-pressed=true] { background: #dcebf3; }
+.explore-heading { background: transparent; border: 0; border-radius: 0; padding: 0 0 21px; border-bottom: 1px solid var(--wl-border); margin-bottom: 22px; }
+.explore-heading h1 { font-size: 26px; font-weight: 650; }
+.explore-heading p { font-size: 13px; }
+.explore-icon { width: 43px; height: 43px; flex-basis: 43px; border-radius: 14px; }
+.explore-icon svg { width: 22px; height: 22px; }
+@media (max-width: 600px) { .welcome-copy { padding: 24px; } .welcome-flow { width: 70%; right: -25%; top: 5px; } .welcome h1 { font-size: 26px; } .welcome-description { max-width: 220px; line-height: 1.7; } .feed-switch { max-width: 100%; flex-wrap: wrap; } }
 </style>

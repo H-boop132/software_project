@@ -188,4 +188,10 @@ onBeforeUnmount(() => { version++ })
 }
 .private-notice strong { color: var(--wl-ink); font-size: 15px; }
 .private-notice span { font-size: 13px; }
+.user-profile { padding: 26px; border-radius: 21px; background: #eaf2f7; margin-bottom: 24px; }
+.user-heading h1 { font-size: 25px; font-weight: 650; overflow-wrap: anywhere; }
+.avatar { width: 68px; height: 68px; background: var(--wl-navy); box-shadow: 0 0 0 4px #ffffffb0; }
+.relations-summary { border-top: 1px solid #d6e4ec; padding-top: 12px; margin-top: 17px; gap: 22px; }
+.relations-summary button { font-size: 14px; font-weight: 550; }
+@media (max-width: 500px) { .user-profile { padding: 20px; } .user-heading h1 { font-size: 22px; } }
 </style>
