@@ -79,7 +79,7 @@ async function toggleLike() {
 <style scoped>
 .echo-node { list-style: none; position: relative; margin: 12px 0; }
 .echo-body { border: 1px solid var(--wl-border); background: white; border-radius: 10px; padding: 12px 14px; }
-.echo-body { scroll-margin-top: 120px; }
+.echo-body { scroll-margin-top: var(--wl-header-clearance); }
 .echo-body:target { border-color: #4b88a4; box-shadow: 0 0 0 3px #dfedf4; }
 .echo-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 12px; }
 .echo-meta a { color: var(--wl-primary); text-decoration: none; font-weight: 600; }

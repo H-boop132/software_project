@@ -66,16 +66,16 @@ function logout() {
         </router-link>
 
         <nav class="nav" aria-label="主导航">
-          <router-link to="/" class="nav-link" exact-active-class="active"><House aria-hidden="true" />时间线</router-link>
-          <router-link to="/explore" class="nav-link" active-class="active"><Compass aria-hidden="true" />探索</router-link>
-          <router-link to="/tide" class="nav-link" active-class="active"><TrendCharts aria-hidden="true" />潮汐榜</router-link>
-          <router-link to="/mood" class="nav-link" active-class="active"><PartlyCloudy aria-hidden="true" />情绪气象</router-link>
+          <router-link to="/" class="nav-link" exact-active-class="active"><span class="nav-symbol"><House aria-hidden="true" /></span><span>时间线</span></router-link>
+          <router-link to="/explore" class="nav-link" active-class="active"><span class="nav-symbol"><Compass aria-hidden="true" /></span><span>探索</span></router-link>
+          <router-link to="/tide" class="nav-link" active-class="active"><span class="nav-symbol"><TrendCharts aria-hidden="true" /></span><span>潮汐榜</span></router-link>
+          <router-link to="/mood" class="nav-link" active-class="active"><span class="nav-symbol"><PartlyCloudy aria-hidden="true" /></span><span>情绪气象</span></router-link>
           <router-link
             v-if="isLoggedIn && user?.role === 'admin'"
             to="/admin"
             class="nav-link"
             active-class="active"
-          >管理</router-link>
+          ><span class="nav-symbol"><User aria-hidden="true" /></span><span>管理</span></router-link>
         </nav>
 
         <div class="actions">

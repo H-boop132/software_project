@@ -456,7 +456,7 @@ watch([() => route.hash, detail], async ([hash, loaded]) => {
 </template>
 
 <style scoped>
-.echo-toolbar { scroll-margin-top: 110px; }
+.echo-toolbar { scroll-margin-top: var(--wl-header-clearance); }
 .discussion-summary, .discussion-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 12px; font-size: 13px; color: var(--wl-muted); }
 .discussion-summary > span { margin-right: auto; }
 .discussion-controls label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }

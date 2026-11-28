@@ -325,7 +325,7 @@ onBeforeUnmount(() => {
 .welcome-secondary { color: #fff; border: 1px solid #dcebe3a3; background: #123a3480; }
 .welcome-secondary:hover { background: #25574f; }
 .community-grid { display: grid; grid-template-columns: minmax(0, 1fr) 294px; align-items: start; gap: 22px; }
-.timeline { min-width: 0; scroll-margin-top: 130px; }
+.timeline { min-width: 0; scroll-margin-top: var(--wl-header-clearance); }
 .feed-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; min-height: 35px; margin-bottom: 12px; }
 h2, h1 { margin: 0; }
 .feed-heading h2 { font-size: 20px; }
