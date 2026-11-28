@@ -48,11 +48,11 @@ defineProps<{ tides: TideOut[]; moods: MoodOut[]; loading: boolean }>()
 .pulse-panel { padding: 20px; margin: 0; }
 .pulse-header, .pulse-title { display: flex; align-items: center; gap: 9px; }
 .pulse-header { justify-content: space-between; }
-.pulse-header a { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #f1f6f3; color: var(--wl-primary); }
-.pulse-header a:hover { background: #dcece4; }
+.pulse-header a { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #eff5f8; color: var(--wl-primary); }
+.pulse-header a:hover { background: #dcebf2; }
 .pulse-header svg { width: 16px; height: 16px; }
 .pulse-title { color: var(--wl-primary); }
-.mood-title { color: #a16b37; }
+.mood-title { color: #608da3; }
 h2 { margin: 0; font-size: 16px; color: var(--wl-ink); }
 ol, ul { list-style: none; padding: 0; margin: 11px 0 0; }
 .pulse-topics a, .pulse-moods a { text-decoration: none; color: var(--wl-ink); }
@@ -60,11 +60,15 @@ ol, ul { list-style: none; padding: 0; margin: 11px 0 0; }
 .pulse-topics li + li { border-top: 1px solid var(--wl-border); }
 .pulse a:hover { color: var(--wl-primary); }
 .topic-rank, .topic-score { font-size: 12px; color: var(--wl-muted); font-variant-numeric: tabular-nums; }
-.topic-rank { color: #966332; }
+.topic-rank { color: #7795a6; }
 .pulse-moods a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px; padding: 6px 0 8px; font-size: 12px; }
 .mood-label { display: inline-flex; align-items: center; gap: 7px; }
 .mood-label i { width: 8px; height: 8px; border-radius: 50%; }
-.mood-track { grid-column: span 2; height: 4px; border-radius: 5px; background: #eef2ef; overflow: hidden; }
+.mood-track { grid-column: span 2; height: 4px; border-radius: 5px; background: #edf3f6; overflow: hidden; }
 .mood-track i { display: block; height: 100%; border-radius: inherit; }
 .pulse-message { margin-bottom: 0; font-size: 13px; color: var(--wl-muted); }
+.pulse-panel { padding: 21px; border-radius: 17px; }
+.pulse-title h2 { font-size: 16px; font-weight: 600; }
+.pulse-topics a { padding-block: 12px; }
+.pulse-header a { border-radius: 50%; }
 </style>

@@ -213,7 +213,7 @@ onBeforeUnmount(() => galleryObserver?.disconnect())
   scrollbar-width: none;
 }
 
-.rc-image-button { max-width: 100%; flex-shrink: 0; border: 0; padding: 0; border-radius: 8px; display: block; background: #eef4ef; cursor: zoom-in; overflow: hidden; }
+.rc-image-button { max-width: 100%; flex-shrink: 0; border: 0; padding: 0; border-radius: 8px; display: block; background: var(--wl-surface); cursor: zoom-in; overflow: hidden; }
 .rc-gallery-single .rc-image-button { max-width: min(100%, 420px); }
 
 .rc-images::-webkit-scrollbar {
@@ -270,7 +270,7 @@ onBeforeUnmount(() => galleryObserver?.disconnect())
 .rc-topic {
   color: var(--wl-primary);
   margin-right: auto;
-  background: #edf4ee;
+  background: var(--wl-surface);
   padding: 4px 8px;
   border-radius: 6px;
   text-decoration: none;
@@ -278,4 +278,10 @@ onBeforeUnmount(() => galleryObserver?.disconnect())
 .rc-stat { display: inline-flex; align-items: center; gap: 4px; color: var(--wl-muted); text-decoration: none; padding: 4px; }
 .rc-stat svg { width: 15px; height: 15px; }
 .rc-topic:hover, .rc-stat:hover, .rc-nickname:hover { text-decoration: underline; }
+.ripple-card { border-radius: 17px; padding: 21px 22px 16px; border-color: var(--wl-border); box-shadow: none; }
+.rc-content { font-size: 15px; line-height: 1.85; }
+.rc-foot { border-top: 1px solid #edf3f6; padding-top: 10px; }
+.rc-avatar { background: #e3eff5; color: #3e718d; }
+.rc-tree-entry { text-decoration: none; background: #edf5f8; border-radius: 20px; padding: 4px 9px; }
+@media (max-width: 500px) { .ripple-card { padding: 17px; border-radius: 15px; } }
 </style>

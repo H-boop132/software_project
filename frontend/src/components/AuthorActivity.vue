@@ -80,9 +80,9 @@ header p { color: var(--wl-muted); font-size: 12px; margin: 6px 0 0; }
 .chart-heading span, .day-reading, .activity-state { color: var(--wl-muted); font-size: 12px; }
 .activity-bars { display: flex; gap: 3px; height: 84px; padding-bottom: 1px; border-bottom: 1px solid var(--wl-border); }
 .activity-bars button { flex: 1 1 0; min-width: 0; border: 0; background: transparent; padding: 0; display: flex; align-items: end; cursor: pointer; }
-.activity-bars button span { display: block; width: 100%; background: #b3d1bf; border-radius: 2px 2px 0 0; transition: background-color .15s; }
-.activity-bars button.is-selected span, .activity-bars button:hover span { background: #286855; }
-.activity-bars button:focus-visible { outline: 2px solid #286855; outline-offset: 1px; }
+.activity-bars button span { display: block; width: 100%; background: #a3c7d7; border-radius: 2px 2px 0 0; transition: background-color .15s; }
+.activity-bars button.is-selected span, .activity-bars button:hover span { background: #3c7898; }
+.activity-bars button:focus-visible { outline: 2px solid #3c7898; outline-offset: 1px; }
 .chart-dates { display: flex; justify-content: space-between; font-size: 11px; color: var(--wl-muted); padding-top: 5px; }
 .day-reading { margin-bottom: 0; }
 .activity-start { display: inline-block; margin-top: 12px; color: var(--wl-primary); font-size: 13px; }
@@ -93,4 +93,10 @@ header p { color: var(--wl-muted); font-size: 12px; margin: 6px 0 0; }
 @media (prefers-reduced-motion: reduce) {
   .activity-bars button span { transition: none; }
 }
+.activity-panel { padding: 23px; border-radius: 17px; }
+h2 { font-size: 18px; font-weight: 600; }
+.activity-totals div { background: #edf4f7; padding: 13px 15px; border-radius: 12px; }
+.activity-totals dd { font-size: 26px; font-weight: 550; }
+.activity-bars { height: 90px; }
+@media (max-width: 500px) { .activity-panel { padding: 17px; } .activity-totals { gap: 7px; } .activity-totals div { padding: 11px 9px; } .activity-totals dt { font-size: 10px; } .activity-totals dd { font-size: 23px; } }
 </style>

@@ -91,7 +91,7 @@ function logout() {
 
 <style scoped>
 .notification-link { position: relative; display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border-radius: 9px; color: var(--wl-primary); }
-.notification-link:hover, .notification-link.router-link-active { background: #e8f2eb; }
+.notification-link:hover, .notification-link.router-link-active { background: #e3eff4; }
 .notification-link svg { width: 19px; height: 19px; }
 .notification-badge { position: absolute; top: -3px; right: -6px; min-width: 16px; padding: 1px 4px; border-radius: 10px; color: white; background: #a94638; text-align: center; font-size: 10px; line-height: 14px; }
 </style>
