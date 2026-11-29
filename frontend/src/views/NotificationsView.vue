@@ -41,9 +41,9 @@ function iconFor(kind: NotificationKind) {
 }
 
 function destination(item: NotificationItem) {
-  // 举报结果不跳到可能已下架的微澜，落到个人主页避免举报人看到 404。
-  if (item.kind === 'report') return { name: 'profile' }
-  if (item.kind === 'moderation' || item.kind === 'appeal' || item.kind === 'like' || item.kind === 'collection') {
+  if (item.kind === 'report') return { name: 'support', query: { tab: 'reports' } }
+  if (item.kind === 'appeal') return { name: 'support', query: { tab: 'appeals' } }
+  if (item.kind === 'moderation' || item.kind === 'like' || item.kind === 'collection') {
     return item.ripple_id !== null
       ? { name: 'ripple-detail', params: { id: item.ripple_id } }
       : { name: 'profile' }
@@ -157,7 +157,7 @@ onBeforeUnmount(() => { loadVersion++ })
 .inbox-heading { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 23px; }
 .inbox-heading h1 { margin: 0 0 5px; font-size: 25px; }
 .inbox-heading p { margin: 0; color: var(--wl-muted); font-size: 14px; }
-.inbox-icon, .item-icon { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; border-radius: 11px; background: #e5f1e9; color: var(--wl-primary); }
+.inbox-icon, .item-icon { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; border-radius: 11px; background: #e5eff5; color: var(--wl-primary); }
 .inbox-icon svg, .item-icon svg { width: 21px; height: 21px; }
 .read-all, .reload-button { margin-left: auto; }
 .inbox-filters, .inbox-filters label { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 14px; }
@@ -165,14 +165,25 @@ onBeforeUnmount(() => { loadVersion++ })
 .inbox-filters input { accent-color: var(--wl-primary); }
 .inbox-list { list-style: none; padding: 0; overflow: hidden; }
 .inbox-list li + li { border-top: 1px solid var(--wl-border); }
-.inbox-list .unread { background: #f0f7f1; }
+.inbox-list .unread { background: #edf5f8; }
 .inbox-item { display: flex; gap: 12px; text-decoration: none; color: inherit; padding: 15px; }
-.inbox-item:hover { background: #eaf4ec; }
+.inbox-item:hover { background: #e6f0f5; }
 .inbox-item:focus-visible { outline-offset: -3px; }
 .item-copy { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
 .preview { white-space: pre-wrap; font-size: 14px; }
 .note { color: #8a5a2b; background: #fdf6ec; border-radius: 7px; padding: 7px 9px; }
 .item-copy time { color: var(--wl-muted); font-size: 12px; }
-.unread-dot { display: inline-block; margin-left: 7px; border-radius: 8px; padding: 2px 6px; background: #dbece1; color: #265a4c; font-size: 11px; }
+.unread-dot { display: inline-block; margin-left: 7px; border-radius: 8px; padding: 2px 6px; background: #dbeaf1; color: #346985; font-size: 11px; }
 .load-more { text-align: center; }
+.inbox-heading { padding: 6px 0 22px; border: 0; background: transparent; border-radius: 0; border-bottom: 1px solid var(--wl-border); margin-bottom: 20px; }
+.inbox-heading h1 { font-weight: 650; }
+.inbox-heading p { font-size: 12px; line-height: 1.7; }
+.inbox-icon { background: var(--wl-navy); color: #e3f0f6; border-radius: 14px; }
+.inbox-filters { padding: 14px 17px; background: #eaf2f7; border: 0; }
+.inbox-list { border-radius: 18px; }
+.inbox-item { padding: 20px; gap: 14px; }
+.item-icon { border-radius: 50%; }
+.item-copy { gap: 7px; line-height: 1.6; }
+.unread-dot { border-radius: 12px; font-size: 10px; }
+@media (max-width: 500px) { .inbox-item { padding: 16px; gap: 11px; } }
 </style>

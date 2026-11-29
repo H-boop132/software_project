@@ -368,8 +368,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <div>
+  <div class="admin-page">
     <h2 class="page-title">管理后台</h2>
+    <p class="admin-intro">社区运行概况与内容处理。</p>
 
     <el-tabs v-model="activeTab">
       <!-- 概览 -->
@@ -816,4 +817,17 @@ onMounted(() => {
   color: #b0bec5;
   font-size: 12px;
 }
+.admin-page .page-title { margin: 4px 0 7px; }
+.admin-intro { color: var(--wl-muted); font-size: 13px; margin: 0 0 22px; }
+.stat-grid { grid-template-columns: repeat(auto-fit,minmax(135px,1fr)); gap: 13px; margin: 5px 0 20px; }
+.stat-card { border-radius: 16px; text-align: left; padding: 20px; }
+.stat-num { font-weight: 550; font-size: 31px; color: var(--wl-ink); font-variant-numeric: tabular-nums; }
+.stat-label { color: var(--wl-muted); font-size: 12px; }
+.stat-card:first-child { background: var(--wl-navy); border-color: var(--wl-navy); }
+.stat-card:first-child .stat-num { color: #eef7fb; }
+.stat-card:first-child .stat-label { color: #b9d1df; }
+.filter-bar { padding: 14px; background: #eaf2f6; border-radius: 13px; }
+.admin-page :deep(.el-table) { border-radius: 10px; }
+.muted { color: #738b9a; }
+@media (max-width: 500px) { .stat-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .filter-bar :deep(.el-date-editor) { max-width: 100%; } }
 </style>

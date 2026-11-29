@@ -5,6 +5,7 @@ import type { CollectionOut, LikeOut, RippleOut } from '@/api/types'
 import ImageViewer from '@/components/ImageViewer.vue'
 import LikeButton from '@/components/LikeButton.vue'
 import CollectionButton from '@/components/CollectionButton.vue'
+import { restoreOriginalImage, thumbnailUrl } from '@/utils/images'
 
 defineProps<{ ripple: RippleOut }>()
 const emit = defineEmits<{
@@ -108,7 +109,7 @@ onBeforeUnmount(() => galleryObserver?.disconnect())
           class="rc-image-button"
           :aria-label="`查看第 ${i + 1} 张配图`"
           @click="openViewer(ripple.images, i)"
-        ><img :src="url" class="rc-img" alt="" loading="lazy" @load="updateArrows" /></button>
+        ><img :src="thumbnailUrl(url)" class="rc-img" alt="" loading="lazy" @load="updateArrows" @error="restoreOriginalImage($event, url)" /></button>
       </div>
       <button
         v-if="ripple.images.length > 1"
@@ -132,6 +133,7 @@ onBeforeUnmount(() => galleryObserver?.disconnect())
     <div class="rc-foot">
       <router-link v-if="ripple.topic" :to="{ name: 'topic', params: { id: ripple.topic.id } }" class="rc-topic"># {{ ripple.topic.name }}</router-link>
       <router-link :to="`/ripples/${ripple.id}`" class="rc-stat" :aria-label="`查看回声，共 ${ripple.echo_count} 条`"><ChatDotRound aria-hidden="true" />{{ ripple.echo_count }}</router-link>
+      <router-link v-if="ripple.echo_count > 1" :to="{ name: 'ripple-detail', params: { id: ripple.id }, query: { view: 'tree' } }" class="rc-tree-entry">查看回声树</router-link>
       <LikeButton :ripple="ripple" @updated="emit('like-updated', $event)" />
       <CollectionButton :ripple="ripple" @updated="emit('collection-updated', $event)" />
     </div>
@@ -139,6 +141,7 @@ onBeforeUnmount(() => galleryObserver?.disconnect())
 </template>
 
 <style scoped>
+.rc-tree-entry { color: var(--wl-primary); font-size: 12px; text-underline-offset: 3px; padding: 4px; white-space: nowrap; }
 .ripple-card {
   padding: 17px 18px 13px;
   border-radius: 15px;
@@ -210,7 +213,7 @@ onBeforeUnmount(() => galleryObserver?.disconnect())
   scrollbar-width: none;
 }
 
-.rc-image-button { max-width: 100%; flex-shrink: 0; border: 0; padding: 0; border-radius: 8px; display: block; background: #eef4ef; cursor: zoom-in; overflow: hidden; }
+.rc-image-button { max-width: 100%; flex-shrink: 0; border: 0; padding: 0; border-radius: 8px; display: block; background: var(--wl-surface); cursor: zoom-in; overflow: hidden; }
 .rc-gallery-single .rc-image-button { max-width: min(100%, 420px); }
 
 .rc-images::-webkit-scrollbar {
@@ -267,7 +270,7 @@ onBeforeUnmount(() => galleryObserver?.disconnect())
 .rc-topic {
   color: var(--wl-primary);
   margin-right: auto;
-  background: #edf4ee;
+  background: var(--wl-surface);
   padding: 4px 8px;
   border-radius: 6px;
   text-decoration: none;
@@ -275,4 +278,10 @@ onBeforeUnmount(() => galleryObserver?.disconnect())
 .rc-stat { display: inline-flex; align-items: center; gap: 4px; color: var(--wl-muted); text-decoration: none; padding: 4px; }
 .rc-stat svg { width: 15px; height: 15px; }
 .rc-topic:hover, .rc-stat:hover, .rc-nickname:hover { text-decoration: underline; }
+.ripple-card { border-radius: 17px; padding: 21px 22px 16px; border-color: var(--wl-border); box-shadow: none; }
+.rc-content { font-size: 15px; line-height: 1.85; }
+.rc-foot { border-top: 1px solid #edf3f6; padding-top: 10px; }
+.rc-avatar { background: #e3eff5; color: #3e718d; }
+.rc-tree-entry { text-decoration: none; background: #edf5f8; border-radius: 20px; padding: 4px 9px; }
+@media (max-width: 500px) { .ripple-card { padding: 17px; border-radius: 15px; } }
 </style>

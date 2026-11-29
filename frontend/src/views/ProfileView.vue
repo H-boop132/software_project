@@ -12,6 +12,8 @@ import { cleanupUpload, uploadImage } from '@/api/upload'
 import ImageViewer from '@/components/ImageViewer.vue'
 import MyCollections from '@/components/MyCollections.vue'
 import MyLikes from '@/components/MyLikes.vue'
+import AuthorActivity from '@/components/AuthorActivity.vue'
+import { restoreOriginalImage, thumbnailUrl } from '@/utils/images'
 
 const userStore = useUserStore()
 const { isLoggedIn, user } = storeToRefs(userStore)
@@ -379,7 +381,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div>
+  <div class="profile-page">
     <!-- 个人信息 -->
     <div class="card profile-card">
       <template v-if="isLoggedIn && user">
@@ -400,6 +402,7 @@ onMounted(async () => {
             <div v-if="social" class="me-meta">
               <router-link :to="`/users/${user.id}?tab=following`">关注 {{ social.following_count }}</router-link>
               · <router-link :to="`/users/${user.id}?tab=followers`">粉丝 {{ social.follower_count }}</router-link>
+              · <router-link to="/support">举报与申诉记录</router-link>
             </div>
           </div>
         </div>
@@ -407,9 +410,18 @@ onMounted(async () => {
       <div v-else class="empty-tip">请先登录再访问个人主页</div>
     </div>
 
+    <AuthorActivity v-if="isLoggedIn && user?.role === 'user'" />
+
     <!-- 账号设置 -->
-    <div v-if="isLoggedIn && user" class="card account-card">
-      <h3>账号设置</h3>
+    <details v-if="isLoggedIn && user" class="card account-card">
+      <summary>账号设置</summary>
+      <div class="account-row">
+        <div class="account-copy">
+          <strong>举报与申诉记录</strong>
+          <span>查看已提交事项的处理进度与管理员反馈。</span>
+        </div>
+        <router-link class="account-support" to="/support">查看记录</router-link>
+      </div>
       <div class="account-row">
         <div class="account-copy">
           <strong>修改密码</strong>
@@ -432,7 +444,7 @@ onMounted(async () => {
         </div>
         <el-button v-if="user.role !== 'admin'" type="danger" plain @click="openDeleteDialog">注销账号</el-button>
       </div>
-    </div>
+    </details>
 
     <!-- 个人内容与收藏 -->
     <template v-if="isLoggedIn && user">
@@ -465,7 +477,8 @@ onMounted(async () => {
                 <img
                   v-for="(url, i) in r.images.slice(0, 4)"
                   :key="i"
-                  :src="url"
+                  :src="thumbnailUrl(url)"
+                  @error="restoreOriginalImage($event, url)"
                   class="mr-img"
                   alt="配图"
                   @click="openViewer(r.images, i)"
@@ -658,18 +671,10 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.profile-card {
-  max-width: 640px;
-}
-
-.account-card {
-  max-width: 640px;
-}
-
-.account-card h3 {
-  margin: 0 0 6px;
-  font-size: 18px;
-}
+.account-support { color: var(--wl-primary); font-size: 14px; white-space: nowrap; text-underline-offset: 4px; }
+.account-card > summary { cursor: pointer; font-size: 16px; font-weight: 650; }
+.account-card[open] > summary { margin-bottom: 15px; }
+.me-meta a { color: var(--wl-primary); text-underline-offset: 3px; }
 
 .account-row {
   display: flex;
@@ -894,7 +899,19 @@ onMounted(async () => {
 }
 .creator-search input { min-width: 0; }
 .creator-controls button, .creator-pagination button { cursor: pointer; white-space: nowrap; }
-.creator-controls button[aria-pressed='true'] { background: #e1efe6; color: var(--wl-primary); }
+.creator-controls button[aria-pressed='true'] { background: #dfedf3; color: var(--wl-primary); }
 .creator-pagination { justify-content: center; font-size: 13px; }
 .creator-pagination button:disabled { color: var(--wl-muted); cursor: default; }
+.profile-card { padding: 27px; background: #eaf2f7; border-color: #dce8ee; border-radius: 21px; margin-bottom: 22px; }
+.me-nickname { font-size: 25px; font-weight: 650; overflow-wrap: anywhere; }
+.me-info { min-width: 0; }
+.me-nickname-row { flex-wrap: wrap; }
+.me-avatar { width: 74px; height: 74px; background: var(--wl-navy); box-shadow: 0 0 0 5px #ffffffa0; }
+.me-meta { color: var(--wl-muted); line-height: 1.7; }
+.me-bio { margin: 9px 0; color: var(--wl-ink); line-height: 1.7; }
+.account-card > summary { color: #52778d; font-size: 14px; }
+.creator-controls { padding: 14px 17px; background: #edf4f7; border: 0; }
+.my-ripple { padding: 20px; }
+.avatar-placeholder { background: var(--wl-navy); }
+@media (max-width: 500px) { .profile-card { padding: 22px 18px; } .me { align-items: start; gap: 14px; } .me-avatar { width: 54px; height: 54px; } .me-nickname { font-size: 22px; } }
 </style>
